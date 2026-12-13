@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#121314"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="./icon.svg"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Film Lab"><title>Film Lab 0.3</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#121314"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="./icon.svg"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Film Lab"><title>Film Lab 0.4</title>
 <style>
 :root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#121314;color:#f2f0ea}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}main{max-width:760px;margin:auto;padding:18px 16px 42px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}.brand{font-size:26px;font-weight:750;letter-spacing:-1px}.version{font-size:11px;color:#a7a49c;letter-spacing:2px}.badge{font-size:11px;border:1px solid #4c4b47;border-radius:20px;padding:7px 10px;color:#c4bfae}.viewer{position:relative;background:#222;border:1px solid #383838;border-radius:15px;overflow:hidden;min-height:260px;display:grid;place-items:center}.viewer canvas{width:100%;height:auto;display:block}.placeholder{text-align:center;padding:55px 20px;color:#b4b1a8}.placeholder .camera{font-size:48px;display:block;margin-bottom:12px}.compare{position:absolute;right:12px;top:12px;z-index:2}.compare button{touch-action:none;background:#1b1b1bcc;border:1px solid #777;color:white}.row{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}button,.filelabel,select{font:inherit;border-radius:11px;border:1px solid #4d4d4b;padding:12px 15px;color:#f4f1e9;background:#292a2b;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:#e7d9b8;color:#20201e;border-color:#e7d9b8;font-weight:700}.row>*{flex:1;min-width:120px;text-align:center}.filelabel input{display:none}.section{margin:23px 0 10px;font-size:12px;letter-spacing:2px;color:#a9a69d;text-transform:uppercase}.presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.preset{padding:14px 9px;text-align:left;font-weight:650}.preset small{display:block;font-size:11px;font-weight:400;color:#aaa69d;margin-top:4px}.preset.active{border-color:#e7d9b8;background:#3a352b}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}.control{padding:10px 0}.control header{display:flex;justify-content:space-between;font-size:13px;color:#e7e3da}.control output{color:#b6ae9e}input[type=range]{width:100%;accent-color:#e7d9b8;margin:13px 0 3px}.foot{font-size:12px;color:#9b978f;line-height:1.6;margin-top:15px}.status{font-size:12px;color:#d9cba9;min-height:20px;margin-top:10px}button:focus-visible,.filelabel:focus-within,select:focus-visible,input:focus-visible{outline:2px solid #f7d987;outline-offset:2px}@media(max-width:400px){main{padding:14px 12px}.controls{gap:8px 12px}.brand{font-size:23px}}
-</style></head><body><main><div class="top"><div><div class="brand">FILM LAB <span style="color:#c7b998">◌</span></div><div class="version">THE MONOCHROME DARKROOM</div></div><div class="badge">BETA 0.3</div></div>
+</style></head><body><main><div class="top"><div><div class="brand">FILM LAB <span style="color:#c7b998">◌</span></div><div class="version">THE MONOCHROME DARKROOM</div></div><div class="badge">BETA 0.4</div></div>
 <div class="viewer" id="viewer"><div class="placeholder" id="placeholder"><span class="camera">▣</span><strong>Your darkroom awaits</strong><p>Import a photograph to begin</p></div><canvas id="preview" hidden></canvas><div class="compare" id="compareWrap" hidden><button id="compare" type="button" aria-label="Hold to see original">Hold for original</button></div></div>
-<div class="row"><label class="filelabel primary">＋ Import photo<input id="upload" type="file" accept="image/*"></label><button id="save" type="button" disabled>Save JPEG</button><button id="share" type="button" disabled>Share</button></div><div class="status" id="status" role="status" aria-live="polite"></div>
+<div class="row"><label class="filelabel primary">＋ Import photo<input id="upload" type="file" accept="image/*"></label><button id="save" type="button" disabled>Export JPEG</button><button id="share" type="button" disabled>Save to Photos / Share</button></div><div class="status" id="status" role="status" aria-live="polite"></div>
 <div class="section">Choose your film</div><div class="presets" id="presets"><button type="button" class="preset active" data-preset="trix">Kodak Tri-X 400<small>Bold documentary</small></button><button type="button" class="preset" data-preset="hp5">Ilford HP5+<small>Gentle midtones</small></button><button type="button" class="preset" data-preset="tmax">Kodak T-Max 100<small>Clean fine grain</small></button><button type="button" class="preset" data-preset="delta">Ilford Delta 100<small>Elegant tonal range</small></button><button type="button" class="preset" data-preset="hasselblad">Medium Format<small>Soft Hasselblad-inspired</small></button></div>
-<div class="section">Darkroom controls</div><div class="controls" id="controls"></div><div class="row"><button id="reset" type="button">Reset film settings</button></div><div class="foot">Photos are processed on your device. No image is uploaded. Export size is limited to 1400 pixels on the longest edge in this beta for iPhone performance. Film profiles are creative interpretations.</div></main>
+<div class="section">Darkroom controls</div><div class="controls" id="controls"></div><div class="row"><button id="reset" type="button">Reset film settings</button></div><div class="foot">To save to Photos, tap Save to Photos / Share and choose Save Image. Export JPEG downloads to Files. Photos are processed on your device. No image is uploaded. Export size is limited to 2400 pixels on the longest edge in this beta for iPhone performance. Film profiles are creative interpretations.</div></main>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id), canvas=$('preview'),ctx=canvas.getContext('2d',{willReadFrequently:true}),status=$('status');
-const profiles={trix:{contrast:35,grain:40,exposure:0,fade:3,vignette:20,dust:0},hp5:{contrast:14,grain:30,exposure:0,fade:5,vignette:12,dust:0},tmax:{contrast:19,grain:12,exposure:0,fade:0,vignette:8,dust:0},delta:{contrast:9,grain:10,exposure:0,fade:3,vignette:8,dust:0},hasselblad:{contrast:6,grain:8,exposure:5,fade:4,vignette:10,dust:0}};
+const profiles={trix:{contrast:32,grain:36,exposure:0,fade:2,vignette:17,dust:0},hp5:{contrast:12,grain:27,exposure:0,fade:5,vignette:10,dust:0},tmax:{contrast:19,grain:12,exposure:0,fade:0,vignette:8,dust:0},delta:{contrast:9,grain:10,exposure:0,fade:3,vignette:8,dust:0},hasselblad:{contrast:0,grain:7,exposure:3,fade:5,vignette:7,dust:0}};
 const defs=[['exposure','Exposure',-100,100],['contrast','Contrast',-50,80],['grain','Film grain',0,100],['fade','Faded blacks',0,60],['vignette','Vignette',0,100],['dust','Dust & scratches',0,100]];
 let current='trix',settings={...profiles.trix},original=null,source=null,job=0,hasPhoto=false;
 for(const [id,name,min,max] of defs){const wrap=document.createElement('div');wrap.className='control';wrap.innerHTML=`<header><label for="${id}">${name}</label><output id="${id}Value"></output></header><input type="range" id="${id}" min="${min}" max="${max}" step="1">`;$('controls').append(wrap);$(id).addEventListener('input',()=>{settings[id]=Number($(id).value);$(id+'Value').textContent=settings[id];schedule();});}
@@ -18,9 +18,32 @@ function sync(){for(const [id] of defs){$(id).value=settings[id];$(id+'Value').t
 $('presets').addEventListener('click',e=>{const b=e.target.closest('[data-preset]');if(!b)return;current=b.dataset.preset;settings={...profiles[current]};sync();schedule();});$('reset').addEventListener('click',()=>{settings={...profiles[current]};sync();schedule();});
 const clamp=x=>Math.max(0,Math.min(255,x));function rand(x,y,seed){let v=Math.sin(x*127.1+y*311.7+seed*74.7)*43758.5453;return v-Math.floor(v);}
 function schedule(){if(!original)return;const token=++job;status.textContent='Processing photograph…';setTimeout(()=>{if(token!==job)return;try{render();status.textContent='Ready to export';}catch(e){status.textContent='Processing failed: '+e.message;}},35);}
-function render(){const w=canvas.width,h=canvas.height;const out=new ImageData(new Uint8ClampedArray(original.data),w,h),p=out.data,s=settings,contrast=1+s.contrast/100,exposure=Math.pow(2,s.exposure/100),fade=s.fade*0.45,grain=s.grain*0.44,vig=s.vignette/100;const seed=71;
-for(let y=0;y<h;y++){const ny=(y+0.5-h/2)/(h/2);for(let x=0;x<w;x++){const i=(y*w+x)*4;const r=p[i],g=p[i+1],b=p[i+2];let v=(0.26*r+0.65*g+0.09*b)*exposure;v=128+Math.tanh((v-128)*contrast/105)*105;v=fade+(255-fade)*clamp(v)/255;const nx=(x+0.5-w/2)/(w/2),rad=Math.min(1,(nx*nx+ny*ny)/1.7);v*=1-vig*rad*0.60;const noise=(rand(x,y,seed)-0.5)*grain*2+(rand(Math.floor(x/2),Math.floor(y/2),seed+1)-0.5)*grain*.55;v=clamp(v+noise);p[i]=p[i+1]=p[i+2]=v;}}
-ctx.putImageData(out,0,0);if(s.dust>0){const count=Math.floor(s.dust*w*h/130000);for(let i=0;i<count;i++){const x=rand(i,3,5)*w,y=rand(i,8,6)*h;ctx.fillStyle=rand(i,2,7)>.5?'rgba(245,245,245,.4)':'rgba(15,15,15,.35)';ctx.fillRect(x,y,Math.max(1,w/1800),Math.max(1,w/1800));}const scratches=Math.floor(s.dust/17);for(let i=0;i<scratches;i++){const x=rand(i,4,9)*w,y=rand(i,6,2)*h;ctx.strokeStyle='rgba(245,245,245,.20)';ctx.lineWidth=Math.max(.6,w/2000);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+(rand(i,1,1)-.5)*w*.025,y+h*(.05+rand(i,7,4)*.3));ctx.stroke();}}}
+function render(){
+ const w=canvas.width,h=canvas.height,s=settings;
+ const out=new ImageData(new Uint8ClampedArray(original.data),w,h),p=out.data;
+ const contrast=1+s.contrast/125,exposure=Math.pow(2,s.exposure/100),fade=s.fade*.48,grain=s.grain*.40,vig=s.vignette/100;
+ const hash=(x,y,k)=>{let n=Math.imul(x+11,374761393)+Math.imul(y+17,668265263)+Math.imul(k+3,1442695041);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295;};
+ for(let y=0;y<h;y++){
+  const ny=(y+.5-h/2)/(h/2);
+  for(let x=0;x<w;x++){
+   const i=(y*w+x)*4,r=p[i],g=p[i+1],b=p[i+2];
+   let v=(.27*r+.64*g+.09*b)*exposure;
+   // Soft shoulder and toe retain highlights and shadows.
+   let t=(v-127.5)*contrast/127.5;
+   v=127.5+127.5*(t/(1+Math.abs(t)*.34));
+   v=fade+(255-fade)*Math.max(0,Math.min(255,v))/255;
+   const nx=(x+.5-w/2)/(w/2),rad=Math.min(1,(nx*nx+ny*ny)/1.7);
+   v*=1-vig*rad*.48;
+   // Fine and coarse correlated grain, reduced near pure black and white.
+   const fine=hash(x,y,13)-.5,coarse=hash(x>>1,y>>1,27)-.5;
+   const mid=Math.sqrt(Math.max(.12,1-Math.abs(v-127.5)/160));
+   v=Math.max(0,Math.min(255,v+(fine*.78+coarse*.44)*grain*2*mid));
+   p[i]=p[i+1]=p[i+2]=v;
+  }
+ }
+ ctx.putImageData(out,0,0);
+ if(s.dust>0){const count=Math.floor(s.dust*w*h/130000);for(let i=0;i<count;i++){const x=hash(i,3,5)*w,y=hash(i,8,6)*h;ctx.fillStyle=hash(i,2,7)>.5?'rgba(245,245,245,.4)':'rgba(15,15,15,.35)';ctx.fillRect(x,y,Math.max(1,w/1800),Math.max(1,w/1800));}const scratches=Math.floor(s.dust/17);for(let i=0;i<scratches;i++){const x=hash(i,4,9)*w,y=hash(i,6,2)*h;ctx.strokeStyle='rgba(245,245,245,.20)';ctx.lineWidth=Math.max(.6,w/2000);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+(hash(i,1,1)-.5)*w*.025,y+h*(.05+hash(i,7,4)*.3));ctx.stroke();}}
+}
 $('upload').addEventListener('change',e=>{
  const f=e.target.files&&e.target.files[0];if(!f){status.textContent='No photo selected.';return;}
  status.textContent='Selected '+f.name+'. Loading photo…';
@@ -33,7 +56,7 @@ $('upload').addEventListener('change',e=>{
    try{
     const iw=im.naturalWidth,ih=im.naturalHeight;
     if(!iw||!ih)throw new Error('Empty image');
-    const scale=Math.min(1,1400/Math.max(iw,ih));
+    const scale=Math.min(1,2400/Math.max(iw,ih));
     canvas.width=Math.max(1,Math.round(iw*scale));canvas.height=Math.max(1,Math.round(ih*scale));
     ctx.drawImage(im,0,0,canvas.width,canvas.height);
     original=ctx.getImageData(0,0,canvas.width,canvas.height);
@@ -50,7 +73,7 @@ $('upload').addEventListener('change',e=>{
 function showOriginal(){if(original)ctx.putImageData(original,0,0);}function showEdited(){if(original)render();}const compare=$('compare');compare.addEventListener('pointerdown',e=>{if(!hasPhoto)return;compare.setPointerCapture(e.pointerId);showOriginal();compare.textContent='Original';});for(const ev of ['pointerup','pointercancel','lostpointercapture'])compare.addEventListener(ev,()=>{if(!hasPhoto)return;showEdited();compare.textContent='Hold for original';});
 function blob(){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not export')),'image/jpeg',.94));}
 $('save').addEventListener('click',async()=>{if(!hasPhoto)return;try{const b=await blob(),url=URL.createObjectURL(b),a=document.createElement('a');a.href=url;a.download='FilmLab-'+current+'.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);status.textContent='JPEG exported. Check Downloads or Files.';}catch(e){status.textContent='Export failed.';}});
-$('share').addEventListener('click',async()=>{if(!hasPhoto)return;try{const b=await blob(),f=new File([b],'FilmLab-'+current+'.jpg',{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Film Lab'});status.textContent='Shared successfully';}else{status.textContent='Sharing is unavailable here. Use Save JPEG instead.';}}catch(e){if(e.name!=='AbortError')status.textContent='Could not share. Use Save JPEG.';}});sync();
+$('share').addEventListener('click',async()=>{if(!hasPhoto)return;try{const b=await blob(),f=new File([b],'FilmLab-'+current+'.jpg',{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Film Lab'});status.textContent='Choose Save Image in the iPhone sharing menu to add to Photos';}else{status.textContent='Sharing is unavailable here. Use Export JPEG instead.';}}catch(e){if(e.name!=='AbortError')status.textContent='Could not share. Use Export JPEG.';}});sync();
 if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 })();
 </script></body></html>

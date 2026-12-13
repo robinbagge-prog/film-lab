@@ -1,14 +1,5 @@
-FILM LAB 0.3 - SAFARI / iPHONE
+FILM LAB 0.4 - iPHONE SAFARI UPDATE
 
-This ZIP contains the complete static website. It must be hosted at an HTTPS web address for reliable Safari use and installation. Do not open index.html in the Files preview.
+Upload the seven app files (index.html, sw.js, manifest.webmanifest, icon.svg, icon-180.png, icon-192.png, icon-512.png) to the ROOT of your existing film-lab GitHub repository, replacing the existing files. README.txt is optional. Commit changes. Wait for GitHub Pages to deploy, then reload the website in Safari. If the old version persists, close and reopen the Home Screen web app.
 
-PUBLISH WITH GITHUB PAGES
-1. Sign in to github.com and create a PUBLIC repository named film-lab.
-2. Extract this ZIP and upload ALL seven files from the extracted folder into the root of the repository (not the ZIP itself). Commit the files.
-3. Open repository Settings > Pages. Under Build and deployment, choose Deploy from a branch, branch main, folder /(root), then Save.
-4. Wait for GitHub to show your published website address. Open that HTTPS address in Safari on iPhone.
-5. Tap Share > Add to Home Screen > Open as Web App > Add.
-
-Import a photo, choose a film preset, adjust sliders, use Share to save the exported JPEG to Photos when supported.
-
-Notes: This beta uses a maximum 1400-pixel dimension for performance. JPEG/PNG recommended. Photos are processed locally; no photos are sent to a server by this app. The WEBSITE FILES are public when hosted on GitHub Pages.
+Save to Photos / Share opens the iPhone share sheet: choose Save Image. Export JPEG downloads to Files. This is a beta, not a calibrated film-stock reproduction. Processing limit 2400 pixels on longest edge. Photos stay on your device.
